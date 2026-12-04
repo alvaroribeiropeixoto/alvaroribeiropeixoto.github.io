@@ -127,6 +127,14 @@
   .proj figure a:hover img{opacity:.88}
   .wide{margin-top:2.5rem;display:grid;grid-template-columns:1fr 2.4fr;gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
   .wide h3{margin-top:0}
+  .drone{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
+  .drone h3{margin-top:0;font-size:1.35rem}
+  .drone p{margin-top:.6rem;color:var(--rio-2);font-size:.97rem}
+  .drone .compare{margin-top:0}
+  .drone ul{margin-top:1rem;list-style:none;display:grid;gap:.45rem;font-size:.93rem;color:var(--rio-2)}
+  .drone ul b{color:var(--rio);font-weight:640}
+  .drone .tools{margin-top:1rem}
+  .drone .note{margin-top:1rem;font-size:.86rem;color:var(--cinza)}
   .proj figure.ph{display:grid;place-items:center;color:var(--cinza);font-size:.85rem;text-align:center;padding:1rem;
     background:repeating-linear-gradient(135deg,var(--papel) 0 10px,#EEF2EF 10px 20px)}
   .proj h3{margin-top:1rem}
@@ -167,6 +175,7 @@
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   @media (max-width:900px){
     .wide{grid-template-columns:1fr}
+    .drone{grid-template-columns:1fr}
     .soon-text{grid-template-columns:1fr}
     .soon dl{grid-template-columns:1fr 1fr}
     .soon dl div:nth-child(3){padding-left:0;border-left:0}
@@ -387,8 +396,33 @@
     <section id="geo" class="area" aria-labelledby="t-geo">
       <div class="area-head">
         <h2 id="t-geo">Geoprocessamento e sensoriamento remoto</h2>
-        <p>Mapas temáticos e bases espaciais prontas para análise: drenagem, relevo, solos e uso da terra, em SIRGAS 2000 / UTM.</p>
+        <p>Mapas temáticos e bases espaciais prontas para análise: fotogrametria com drone, drenagem, relevo, solos e uso da terra, em SIRGAS 2000 / UTM.</p>
       </div>
+      <article class="proj drone">
+        <div>
+          <h3>MDS e MDT de uma cava de mineração com drone</h3>
+          <p>Fotogrametria de uma cava em Parauapebas a partir de 12 imagens de um DJI Phantom 4 RTK (GSD de ~3,3 cm). Gerei o Modelo Digital de Superfície, com tudo o que está sobre o terreno, e o Modelo Digital de Terreno, só com os pontos de solo, depois de separar vegetação e máquinas.</p>
+          <ul>
+            <li><b>Alinhamento:</b> 12/12 imagens, erro de reprojeção de 0,43 px</li>
+            <li><b>Nuvem densa:</b> 37,1 milhões de pontos após a limpeza</li>
+            <li><b>Georreferenciamento:</b> RTK das câmeras, erro de 1,9 cm (E), 0,6 cm (N) e 0,7 cm (altitude)</li>
+            <li><b>Produtos:</b> MDS a 5 cm, MDT a 10 cm e ortomosaico, em SIRGAS 2000 / UTM 22S</li>
+          </ul>
+          <div class="tools"><span>Agisoft Metashape</span><span>QGIS</span><span>DJI Phantom 4 RTK</span></div>
+          <p class="note">Sem pontos de controle em solo e com altitudes elipsoidais; as bordas e as faces dos taludes têm menor qualidade.</p>
+        </div>
+        <div>
+          <div class="compare" id="cmp2" style="--pos:50%">
+            <img src="img/mds-cava-1600.webp" alt="Modelo Digital de Superfície com hipsometria de uma cava de mineração em Parauapebas" width="1600" height="1131" loading="lazy">
+            <div class="over"><img src="img/mdt-cava-1600.webp" alt="Modelo Digital de Terreno da mesma cava, só com os pontos de solo" width="1600" height="1131" loading="lazy"></div>
+            <div class="handle"></div>
+            <span class="tag l">MDS</span>
+            <span class="tag r">MDT</span>
+            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Comparar o MDS e o MDT">
+          </div>
+          <div class="compare-cap"><span>Arraste para comparar: à esquerda a superfície, à direita o terreno sem vegetação e máquinas.</span></div>
+        </div>
+      </article>
       <div class="projects">
         <article class="proj">
           <figure><a href="img/drenagem-microbacia-2000.jpg"><img src="img/drenagem-microbacia-1000.jpg" alt="Mapas de drenagem principal, hipsometria e declividade de uma microbacia em Parauapebas" loading="lazy"></a></figure>
@@ -488,10 +522,11 @@
 </div>
 <script>
   (function(){
-    var c=document.getElementById('cmp'); if(!c) return;
-    var r=c.querySelector('input');
-    function set(){ c.style.setProperty('--pos', r.value+'%'); }
-    r.addEventListener('input', set); set();
+    document.querySelectorAll('.compare').forEach(function(c){
+      var r=c.querySelector('input'); if(!r) return;
+      function set(){ c.style.setProperty('--pos', r.value+'%'); }
+      r.addEventListener('input', set); set();
+    });
   })();
   (function(){
     if (!('IntersectionObserver' in window)) return;
