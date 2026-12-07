@@ -46,7 +46,7 @@
 
   section{padding:clamp(4rem,9vw,6.5rem) 0 0}
   h2{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.08;font-weight:720;font-variation-settings:"wdth" 118;letter-spacing:-.02em;max-width:24ch}
-  h3{font-size:1.2rem;font-weight:680;font-variation-settings:"wdth" 108;line-height:1.25}
+  h3{font-size:1.4rem;font-weight:680;font-variation-settings:"wdth" 108;line-height:1.25}
   .intro{margin-top:1rem;max-width:var(--measure);color:var(--rio-2)}
 
   /* destaque */
@@ -98,8 +98,7 @@
 
   .soon{margin-top:clamp(4rem,9vw,6.5rem);border:1.5px dashed var(--rio-2);border-radius:18px;padding:clamp(1.5rem,3.5vw,2.5rem);background:var(--papel)}
   .soon .badge{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .8rem;border-radius:999px;background:var(--rio);color:var(--papel);font-weight:640;font-size:.9rem;white-space:nowrap}
-  .soon .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sedimento);animation:pulse 2s ease-in-out infinite}
-  @keyframes pulse{50%{opacity:.35}}
+  .soon .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sedimento)}
   .soon-head{display:grid;grid-template-columns:1fr;gap:1.75rem;margin-top:1.25rem}
   .soon-text{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
   .soon h2{font-size:clamp(1.5rem,2.8vw,2rem);max-width:none}
@@ -114,7 +113,7 @@
   .soon dl div+div{padding-left:1.25rem;border-left:1px solid var(--linha)}
   .soon dt{font-weight:660;font-size:.95rem}
   .soon dd{margin-top:.35rem;color:var(--rio-2);font-size:.92rem}
-  @media (prefers-reduced-motion:reduce){.soon .badge::before{animation:none}}
+  @media (prefers-reduced-motion:reduce){.proj figure img{transition:none}}
   /* áreas */
   .area{padding-top:clamp(4rem,9vw,6.5rem)}
   .area-head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;padding-bottom:1.5rem;border-bottom:1.5px solid var(--rio)}
@@ -123,8 +122,8 @@
   .projects.two{grid-template-columns:repeat(2,1fr)}
   .proj figure{border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--linha)}
   .proj figure a{display:block}
-  .proj figure img{width:100%;transition:opacity .2s}
-  .proj figure a:hover img{opacity:.88}
+  .proj figure img{width:100%;transition:transform .35s ease}
+  .proj figure a:hover img{transform:scale(1.03)}
   .wide{margin-top:2.5rem;display:grid;grid-template-columns:1fr 2.4fr;gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
   .wide h3{margin-top:0}
   .drone{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
@@ -135,8 +134,6 @@
   .drone ul b{color:var(--rio);font-weight:640}
   .drone .tools{margin-top:1rem}
   .drone .note{margin-top:1rem;font-size:.86rem;color:var(--cinza)}
-  .proj figure.ph{display:grid;place-items:center;color:var(--cinza);font-size:.85rem;text-align:center;padding:1rem;
-    background:repeating-linear-gradient(135deg,var(--papel) 0 10px,#EEF2EF 10px 20px)}
   .proj h3{margin-top:1rem}
   .proj p{margin-top:.5rem;color:var(--rio-2);font-size:.97rem}
   .proj .tools{margin-top:.8rem;display:flex;flex-wrap:wrap;gap:.35rem}
@@ -146,14 +143,14 @@
   .research{background:var(--rio);color:var(--papel);border-radius:18px;padding:clamp(1.5rem,3.5vw,2.5rem);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1.5rem,4vw,3rem)}
   .research p{color:#CFDCD8;margin-top:.75rem}
   .research dl{display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.1rem;font-size:.95rem;align-content:start}
-  .research dt{color:var(--sedimento);font-weight:600}
+  .research dt{color:#C9933A;font-weight:600}
   .research dd{color:#E4ECE9}
   .research .tools span{background:transparent;border-color:rgba(255,255,255,.25);color:#E4ECE9}
 
   .stack{margin-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--linha)}
   .stack div{padding:1.25rem 1.5rem 1.25rem 0}
   .stack div+div{padding-left:1.5rem;border-left:1px solid var(--linha)}
-  .stack h4{font-size:.98rem;font-weight:660}
+  .stack h4{font-size:1.1rem;font-weight:660}
   .stack p{color:var(--rio-2);font-size:.93rem;margin-top:.35rem}
 
   /* trajetória */
