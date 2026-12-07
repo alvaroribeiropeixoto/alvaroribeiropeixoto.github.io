@@ -153,6 +153,18 @@
   .stack h4{font-size:1.1rem;font-weight:660}
   .stack p{color:var(--rio-2);font-size:.93rem;margin-top:.35rem}
 
+  /* mapas em largura total */
+  .map{margin-top:clamp(3rem,6vw,4.5rem)}
+  .map-head{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(1rem,3vw,2.5rem);align-items:start}
+  .map-head h3{margin:0}
+  .map-head p{color:var(--rio-2);max-width:68ch}
+  .map-head .tools{margin-top:.9rem}
+  .map-head .note{margin-top:.8rem;font-size:.88rem;color:var(--cinza)}
+  .facts{margin-top:.9rem;list-style:none;display:grid;gap:.4rem;font-size:.95rem;color:var(--rio-2)}
+  .facts b{color:var(--rio);font-weight:640}
+  .map-fig{margin-top:1.5rem;border-radius:12px;overflow:hidden;border:1px solid var(--linha);background:#fff}
+  .map-fig img{display:block;width:100%;height:auto}
+  .map-zoom{display:none}
   /* trajetória */
   .timeline{margin-top:2rem;list-style:none;max-width:840px}
   .timeline li{display:grid;grid-template-columns:10rem 1fr;gap:1.5rem;padding:1.4rem 0;border-top:1px solid var(--linha)}
@@ -171,6 +183,7 @@
 
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   @media (max-width:900px){
+    .map-head{grid-template-columns:1fr}
     .wide{grid-template-columns:1fr}
     .drone{grid-template-columns:1fr}
     .soon-text{grid-template-columns:1fr}
@@ -182,6 +195,7 @@
     .stack div,.stack div+div{padding:1.1rem 0;border-left:0;border-top:1px solid var(--linha)}
   }
   @media (max-width:600px){
+    .map-zoom{display:inline-block;margin-top:.6rem;font-size:.92rem;font-weight:600;color:var(--rio-2)}
     .soon dl{grid-template-columns:1fr}
     .soon dl div,.soon dl div+div{padding:1rem 0 0;border-left:0}
     .vgrid{grid-template-columns:1fr}
@@ -379,13 +393,16 @@
           <dt>Orientação</dt><dd>Dra. Paula Resende dos Santos (IFPA) e Dr. Paulo Rufino (Helmholtz Centre for Environmental Research – UFZ)</dd>
         </dl>
       </div>
-      <article class="proj wide">
-        <div>
+      <article class="map">
+        <div class="map-head">
           <h3>Hidrograma de vazões e chuvas diárias, 1981–2024</h3>
-          <p>Mais de 40 anos de vazões diárias da Estação Fazenda Alegria (ANA 29100000) cruzados com a precipitação diária do CHIRPS, para ler a resposta da bacia à chuva e a sazonalidade das cheias.</p>
-          <div class="tools"><span>ANA</span><span>CHIRPS</span><span>Python</span><span>Matplotlib</span></div>
+          <div>
+            <p>Mais de 40 anos de vazões diárias da Estação Fazenda Alegria (ANA 29100000) cruzados com a precipitação diária do CHIRPS, para ler a resposta da bacia à chuva e a sazonalidade das cheias.</p>
+            <div class="tools"><span>ANA</span><span>CHIRPS</span><span>Python</span><span>Matplotlib</span></div>
+          </div>
         </div>
-        <figure><a href="img/chuva-vazao-2000.jpg"><img src="img/chuva-vazao-1000.jpg" alt="Hidrograma de vazões médias diárias e precipitação diária na Bacia do Rio Itacaiúnas, de 1981 a 2024" loading="lazy"></a></figure>
+        <figure class="map-fig"><img src="img/chuva-vazao-2000.jpg" alt="Hidrograma de vazões médias diárias e precipitação diária na Bacia do Rio Itacaiúnas, de 1981 a 2024" width="2000" height="781" loading="lazy"></figure>
+        <a class="map-zoom" href="img/chuva-vazao-2000.jpg">Ampliar o mapa</a>
       </article>
     </section>
 
@@ -395,51 +412,64 @@
         <h2 id="t-geo">Geoprocessamento e sensoriamento remoto</h2>
         <p>Mapas temáticos e bases espaciais prontas para análise: fotogrametria com drone, drenagem, relevo, solos e uso da terra, em SIRGAS 2000 / UTM.</p>
       </div>
-      <article class="proj drone">
-        <div>
+      <article class="map">
+        <div class="map-head">
           <h3>MDS e MDT de uma cava de mineração com drone</h3>
-          <p>Fotogrametria de uma cava em Parauapebas a partir de 12 imagens de um DJI Phantom 4 RTK (GSD de ~3,3 cm). Gerei o Modelo Digital de Superfície, com tudo o que está sobre o terreno, e o Modelo Digital de Terreno, só com os pontos de solo, depois de separar vegetação e máquinas.</p>
-          <ul>
-            <li><b>Alinhamento:</b> 12/12 imagens, erro de reprojeção de 0,43 px</li>
-            <li><b>Nuvem densa:</b> 37,1 milhões de pontos após a limpeza</li>
-            <li><b>Georreferenciamento:</b> RTK das câmeras, erro de 1,9 cm (E), 0,6 cm (N) e 0,7 cm (altitude)</li>
-            <li><b>Produtos:</b> MDS a 5 cm, MDT a 10 cm e ortomosaico, em SIRGAS 2000 / UTM 22S</li>
-          </ul>
-          <div class="tools"><span>Agisoft Metashape</span><span>QGIS</span><span>DJI Phantom 4 RTK</span></div>
-          <p class="note">Sem pontos de controle em solo e com altitudes elipsoidais; as bordas e as faces dos taludes têm menor qualidade.</p>
-        </div>
-        <div>
-          <div class="compare" id="cmp2" style="--pos:50%">
-            <img src="img/mds-cava-1600.webp" alt="Modelo Digital de Superfície com hipsometria de uma cava de mineração em Parauapebas" width="1600" height="1131" loading="lazy">
-            <div class="over"><img src="img/mdt-cava-1600.webp" alt="Modelo Digital de Terreno da mesma cava, só com os pontos de solo" width="1600" height="1131" loading="lazy"></div>
-            <div class="handle"></div>
-            <span class="tag l">MDS</span>
-            <span class="tag r">MDT</span>
-            <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Comparar o MDS e o MDT">
+          <div>
+            <p>Fotogrametria de uma cava em Parauapebas a partir de 12 imagens de um DJI Phantom 4 RTK (GSD de ~3,3 cm). Gerei o Modelo Digital de Superfície, com tudo o que está sobre o terreno, e o Modelo Digital de Terreno, só com os pontos de solo, depois de separar vegetação e máquinas.</p>
+            <ul class="facts">
+              <li><b>Alinhamento:</b> 12/12 imagens, erro de reprojeção de 0,43 px</li>
+              <li><b>Nuvem densa:</b> 37,1 milhões de pontos após a limpeza</li>
+              <li><b>Georreferenciamento:</b> RTK das câmeras, erro de 1,9 cm (E), 0,6 cm (N) e 0,7 cm (altitude)</li>
+              <li><b>Produtos:</b> MDS a 5 cm, MDT a 10 cm e ortomosaico, em SIRGAS 2000 / UTM 22S</li>
+            </ul>
+            <div class="tools"><span>Agisoft Metashape</span><span>QGIS</span><span>DJI Phantom 4 RTK</span></div>
+            <p class="note">Sem pontos de controle em solo e com altitudes elipsoidais; as bordas e as faces dos taludes têm menor qualidade.</p>
           </div>
-          <div class="compare-cap"><span>Arraste para comparar: à esquerda a superfície, à direita o terreno sem vegetação e máquinas.</span></div>
         </div>
+        <div class="compare map-fig" id="cmp2" style="--pos:50%">
+          <img src="img/mds-cava-1600.webp" alt="Modelo Digital de Superfície com hipsometria de uma cava de mineração em Parauapebas" width="1600" height="1131" loading="lazy">
+          <div class="over"><img src="img/mdt-cava-1600.webp" alt="Modelo Digital de Terreno da mesma cava, só com os pontos de solo" width="1600" height="1131" loading="lazy"></div>
+          <div class="handle"></div>
+          <span class="tag l">MDS</span>
+          <span class="tag r">MDT</span>
+          <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Comparar o MDS e o MDT">
+        </div>
+        <div class="compare-cap"><span>Arraste para comparar: à esquerda a superfície, à direita o terreno sem vegetação e máquinas.</span></div>
       </article>
-      <div class="projects">
-        <article class="proj">
-          <figure><a href="img/drenagem-microbacia-2000.jpg"><img src="img/drenagem-microbacia-1000.jpg" alt="Mapas de drenagem principal, hipsometria e declividade de uma microbacia em Parauapebas" loading="lazy"></a></figure>
-          <h3>Drenagem de uma microbacia em Parauapebas</h3>
-          <p>Delimitação da microbacia e da rede de drenagem a partir do MDE do TOPODATA (INPE) com o r.watershed, com mapas de hipsometria (153 a 592 m) e declividade.</p>
-          <div class="tools"><span>QGIS</span><span>GRASS r.watershed</span><span>TOPODATA</span></div>
-        </article>
-        <article class="proj">
-          <figure><a href="img/solos-itacaiunas-2000.jpg?v=2"><img src="img/solos-itacaiunas-1000.jpg?v=2" alt="Classes de solos da Bacia Hidrográfica do Rio Itacaiúnas sobre o relevo sombreado, com a área de cada classe e mapa de localização" loading="lazy"></a></figure>
+      <article class="map">
+        <div class="map-head">
+          <h3>Morfometria de uma microbacia afluente do Rio Parauapebas</h3>
+          <div>
+            <p>Rede de drenagem hierarquizada (Strahler) extraída do MDE HydroSHEDS com o r.watershed e índices morfométricos da bacia de 48,8 km². Coeficiente de compacidade de 1,97, fator de forma de 0,19 e índice de circularidade de 0,26 indicam uma bacia alongada, com baixa tendência a enchentes; o tempo de concentração (Kirpich) é de 2,8 h e a integral hipsométrica, de 0,54.</p>
+            <div class="tools"><span>QGIS</span><span>GRASS r.watershed</span><span>HydroSHEDS</span></div>
+          </div>
+        </div>
+        <figure class="map-fig"><img src="img/morfometria-microbacia-2000.jpg" alt="Caracterização morfométrica de microbacia afluente do Rio Parauapebas: rede de drenagem por ordem de Strahler, índices morfométricos, curva hipsométrica e localização" width="2000" height="1414" loading="lazy"></figure>
+        <a class="map-zoom" href="img/morfometria-microbacia-2000.jpg">Ampliar o mapa</a>
+      </article>
+      <article class="map">
+        <div class="map-head">
           <h3>Classes de solo da Bacia do Itacaiúnas</h3>
-          <p>Argissolos Vermelho-Amarelos cobrem 66% dos 41.334 km² da bacia, seguidos de Latossolos (23%) e Neossolos Litólicos (11%). Base do IBGE tratada com script em Python e rasterizada em 90 m, sobre o relevo sombreado.</p>
-          <div class="tools"><span>IBGE</span><span>Python</span><span>QGIS</span></div>
-        </article>
-        <article class="proj">
-          <figure><a href="img/uso-solo-2000.jpg?v=3"><img src="img/uso-solo-1000.jpg?v=3" alt="Uso e cobertura do solo na Bacia do Rio Itacaiúnas em 1985, 2004 e 2024, com a evolução das principais classes e mapa de localização" loading="lazy"></a></figure>
+          <div>
+            <p>Argissolos Vermelho-Amarelos cobrem 66% dos 41.334 km² da bacia, seguidos de Latossolos (23%) e Neossolos Litólicos (11%). Base do IBGE tratada com script em Python e rasterizada em 90 m, sobre o relevo sombreado.</p>
+            <div class="tools"><span>IBGE</span><span>Python</span><span>QGIS</span></div>
+          </div>
+        </div>
+        <figure class="map-fig"><img src="img/solos-itacaiunas-2000.jpg?v=2" alt="Classes de solos da Bacia Hidrográfica do Rio Itacaiúnas sobre o relevo sombreado, com a área de cada classe e mapa de localização" width="2000" height="1414" loading="lazy"></figure>
+        <a class="map-zoom" href="img/solos-itacaiunas-2000.jpg?v=2">Ampliar o mapa</a>
+      </article>
+      <article class="map">
+        <div class="map-head">
           <h3>Uso do solo de 1985 a 2024</h3>
-          <p>Três retratos da bacia com a Coleção 10.1 do MapBiomas, processada no Google Earth Engine: a formação florestal caiu de 87% para 37% da área, a pastagem subiu de 8% para 59% e a mineração passou de 40 para 491 km².</p>
-          <div class="tools"><span>Google Earth Engine</span><span>MapBiomas</span><span>QGIS</span></div>
-        </article>
-      </div>
+          <div>
+            <p>Três retratos da bacia com a Coleção 10.1 do MapBiomas, processada no Google Earth Engine: a formação florestal caiu de 87% para 37% da área, a pastagem subiu de 8% para 59% e a mineração passou de 40 para 491 km².</p>
+            <div class="tools"><span>Google Earth Engine</span><span>MapBiomas</span><span>QGIS</span></div>
+          </div>
+        </div>
+        <figure class="map-fig"><img src="img/uso-solo-2000.jpg?v=3" alt="Uso e cobertura do solo na Bacia do Rio Itacaiúnas em 1985, 2004 e 2024, com a evolução das principais classes e mapa de localização" width="2000" height="1427" loading="lazy"></figure>
+        <a class="map-zoom" href="img/uso-solo-2000.jpg?v=3">Ampliar o mapa</a>
+      </article>
     </section>
 
     <!-- DADOS AMBIENTAIS -->
@@ -448,20 +478,28 @@
         <h2 id="t-dados">Análise de dados ambientais</h2>
         <p>Séries de satélite e de reanálise transformadas em normais climatológicas e gráficos que mostram o regime da região.</p>
       </div>
-      <div class="projects two">
-        <article class="proj">
-          <figure><a href="img/normal-precipitacao-1548.jpg"><img src="img/normal-precipitacao-1000.jpg" alt="Normal climatológica de precipitação mensal na Bacia do Rio Itacaiúnas, ERA5-Land 1994–2024" loading="lazy"></a></figure>
+      <article class="map">
+        <div class="map-head">
           <h3>Normal climatológica de precipitação</h3>
-          <p>ERA5-Land de 1994 a 2024: chuvas concentradas de dezembro a abril, com pico de 319 mm em março, e um período seco de junho a setembro que chega a 14 mm em agosto.</p>
-          <div class="tools"><span>ERA5-Land</span><span>Python</span><span>Matplotlib</span></div>
-        </article>
-        <article class="proj">
-          <figure><a href="img/normal-temp-umidade-2000.jpg"><img src="img/normal-temp-umidade-1000.jpg" alt="Normais climatológicas de temperatura e umidade relativa na Bacia do Rio Itacaiúnas, ERA5-Land 1994–2024" loading="lazy"></a></figure>
+          <div>
+            <p>ERA5-Land de 1994 a 2024: chuvas concentradas de dezembro a abril, com pico de 319 mm em março, e um período seco de junho a setembro que chega a 14 mm em agosto.</p>
+            <div class="tools"><span>ERA5-Land</span><span>Python</span><span>Matplotlib</span></div>
+          </div>
+        </div>
+        <figure class="map-fig"><img src="img/normal-precipitacao-1548.jpg" alt="Normal climatológica de precipitação mensal na Bacia do Rio Itacaiúnas, ERA5-Land 1994–2024" width="1548" height="765" loading="lazy"></figure>
+        <a class="map-zoom" href="img/normal-precipitacao-1548.jpg">Ampliar o mapa</a>
+      </article>
+      <article class="map">
+        <div class="map-head">
           <h3>Normais de temperatura e umidade relativa</h3>
-          <p>Mesmo período e fonte: a umidade cai de 88% na estação chuvosa para 56% em agosto, enquanto a temperatura média sobe de 25 °C para quase 29 °C em setembro.</p>
-          <div class="tools"><span>ERA5-Land</span><span>Pandas</span><span>Matplotlib</span></div>
-        </article>
-      </div>
+          <div>
+            <p>Mesmo período e fonte: a umidade cai de 88% na estação chuvosa para 56% em agosto, enquanto a temperatura média sobe de 25 °C para quase 29 °C em setembro.</p>
+            <div class="tools"><span>ERA5-Land</span><span>Pandas</span><span>Matplotlib</span></div>
+          </div>
+        </div>
+        <figure class="map-fig"><img src="img/normal-temp-umidade-2000.jpg" alt="Normais climatológicas de temperatura e umidade relativa na Bacia do Rio Itacaiúnas, ERA5-Land 1994–2024" width="2000" height="998" loading="lazy"></figure>
+        <a class="map-zoom" href="img/normal-temp-umidade-2000.jpg">Ampliar o mapa</a>
+      </article>
       <div class="stack">
         <div><h4>Python</h4><p>Pandas, GeoPandas, NumPy e Matplotlib para ler, limpar, analisar e visualizar dados tabulares e espaciais, no Google Colab.</p></div>
         <div><h4>Machine Learning</h4><p>Scikit-learn e PyTorch, aplicados agora na <a href="#em-andamento">segmentação de corpos hídricos</a>, com interesse futuro em previsão de vazões e eventos extremos.</p></div>
